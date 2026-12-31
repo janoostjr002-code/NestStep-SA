@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextStep SA • Uni & College "What-If" Matcher</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel=+"manifest" href+./manife
+  <meta name="theme-color" content="#2
+  <link rel="apple-touch-icon" href=.
+</head>
+<body>
+  <div class="hero-banner">
+    <div class="container">
+      <div class="badge-pill">🇿🇦 Built for SA Learners</div>
+      <h1>NextStep <span class="accent">SA</span></h1>
+      <p>Slide your marks to simulate your Matric results and see which universities & TVET colleges unlock in real time.</p>
+    </div>
+  </div>
+
+  <div class="container main-content">
+    <section class="score-bar">
+      <div class="score-box">
+        <span>Standard APS (No LO)</span>
+        <strong id="standard-aps">0</strong>
+      </div>
+      <div class="score-box">
+        <span>Wits APS (Incl. LO)</span>
+        <strong id="wits-aps">0</strong>
+      </div>
+      <div class="score-box highlight-box">
+        <span>Matric Pass Level</span>
+        <strong id="pass-level">-</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>1. Your Subjects & "What-If" Sliders</h2>
+        <button id="reset-btn" class="secondary-btn" title="Reset marks">↺ Reset</button>
+      </div>
+      <div id="subjects-container"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>2. Your Pathways (<span id="match-count">0</span> Unlocked)</h2>
+        <button id="whatsapp-btn" class="whatsapp-btn">📲 Share to WhatsApp</button>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all">All Courses</button>
+        <button class="tab-btn" data-filter="unlocked">🟢 Unlocked Only</button>
+        <button class="tab-btn" data-filter="locked">🔒 Almost There</button>
+      </div>
+
+      <div id="results-container"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('NextStep SA Service Worker registered!', reg.scope))
+        .catch((err) => console.error('Service Worker failed:', err));
+    });
+  }
+</script>
+</body>
+</html>
